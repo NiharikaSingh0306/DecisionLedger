@@ -86,6 +86,50 @@ Instead of simply storing the latest decision, Decision Ledger captures how and 
 
 ---
 
+## System Architecture
+
+```mermaid
+flowchart TB
+    subgraph CLIENT["Frontend — Vercel"]
+        UI["React + TypeScript"]
+        ROUTER["React Router"]
+        API["Axios API Client"]
+        UI --> ROUTER
+        ROUTER --> API
+    end
+
+    subgraph SERVER["Backend — Render"]
+        AUTH["Authentication Module"]
+        JWT["JWT Authentication Guard"]
+        DEC["Decisions Module"]
+        VALID["Request Validation"]
+        PRISMA["Prisma ORM"]
+
+        API --> AUTH
+        API --> JWT
+        JWT --> DEC
+        AUTH --> VALID
+        DEC --> VALID
+        VALID --> PRISMA
+    end
+
+    subgraph DATABASE["Database — Neon PostgreSQL"]
+        USER[("User")]
+        DECISION[("Decision")]
+        VERSION[("DecisionVersion")]
+
+        USER --> DECISION
+        DECISION --> VERSION
+    end
+
+    PRISMA --> DATABASE
+
+    style CLIENT fill:#17212F,color:#F3EBDD,stroke:#91445C
+    style SERVER fill:#17212F,color:#F3EBDD,stroke:#91445C
+    style DATABASE fill:#17212F,color:#F3EBDD,stroke:#91445C
+```
+
+
 ## Database Design
 
 Decision Ledger uses three primary database models.
@@ -429,7 +473,7 @@ The backend has been verified with **25 passing tests across 5 test suites**.
 - [x] React frontend
 - [x] Frontend-backend integration
 - [x] Backend unit testing
-- [ ] Deployment and production documentation
+- [x] Deployment and production documentation
 
 ---
 
