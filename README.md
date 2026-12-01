@@ -429,9 +429,7 @@ The backend has been verified with **25 passing tests across 5 test suites**.
 - [x] React frontend
 - [x] Frontend-backend integration
 - [x] Backend unit testing
-- [ ] GitHub integration
 - [ ] Deployment and production documentation
-
 
 ---
 
